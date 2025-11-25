@@ -1,0 +1,60 @@
+﻿<Page x:Class="Pract7.Page3"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract7"
+      xmlns:converters="clr-namespace:Pract7.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Page3"
+      Background="{DynamicResource BackgroundColor}">
+
+    <Page.Resources>
+        <converters:PhoneNumberConverter x:Key="PhoneNumberConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <StackPanel x:Name="panel">
+            <TextBlock Text="{Binding CurrentDoctor,UpdateSourceTrigger=PropertyChanged}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Click="Add" Grid.Column="0"  Style="{DynamicResource Add}">Создать пациента</Button>
+                <Button Click="Start" Grid.Column="1"   Style="{DynamicResource Standart}">Начать прием</Button>
+                <Button Click="Change" Grid.Column="2"   Style="{DynamicResource Standart}">Изменить информацию</Button>
+            </Grid>
+            <ListView ItemsSource="{Binding Patients}" SelectedItem="{Binding SelectedPatient}" MouseDoubleClick="Click" Height="404" Background="{DynamicResource BackgroundColor}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Идентификатор: "/>
+                                <TextBlock Text="{Binding Id}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Имя: "/>
+                                <TextBlock Text="{Binding Name}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Фамилия: "/>
+                                <TextBlock Text="{Binding LastName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Отчество: "/>
+                                <TextBlock Text="{Binding MiddleName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Телефон: "/>
+                                <TextBlock Text="{Binding PhoneNumber, Converter={StaticResource PhoneNumberConverter}}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,65 @@
+﻿<Page x:Class="Pract7.Page5"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract7"
+      xmlns:converters="clr-namespace:Pract7.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Page5"
+      Background="{DynamicResource BackgroundColor}">
+    
+    <Page.Resources>
+        <converters:PhoneNumberConverter x:Key="PhoneNumberConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <StackPanel Grid.Row="1"  x:Name="panel5">
+            <Label>Пациент</Label>
+            <TextBlock Text="Имя:"/>
+            <TextBlock Text="{Binding Name,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Фамилия:"/>
+            <TextBlock Text="{Binding LastName,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Отчество:"/>
+            <TextBlock Text="{Binding MiddleName,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Дата рождения:"/>
+            <TextBlock Text="{Binding Birthday,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Номер телефона:"/>
+            <TextBlock Text="{Binding PhoneNumber, Converter={StaticResource PhoneNumberConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Возраст:"/>
+            <TextBlock Text="{Binding Age,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Совершеннолетний:"/>
+            <TextBlock Text="{Binding Adult,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Последний прием:"/>
+            <TextBlock Text="{Binding LastAppointment,UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="История приемов:"/>
+            <ListView ItemsSource="{Binding AppointmentStories}" Height="138" Background="{DynamicResource BackgroundColor}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Дата: "/>
+                                <TextBlock Text="{Binding Date,UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="ID врача: "/>
+                                <TextBlock Text="{Binding DoctorId,UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Диагноз: "/>
+                                <TextBlock Text="{Binding Diagnosis,UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Рекомендации: "/>
+                                <TextBlock Text="{Binding Recomendations,UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Button Click="Click"  Grid.Column="2"  Style="{DynamicResource Standart}">Изменить информацию</Button>
+            <Button Click="Button_Click_1" Content="Назад" Style="{DynamicResource Standart}"/>
+        </StackPanel>
+    </Grid>
+</Page>

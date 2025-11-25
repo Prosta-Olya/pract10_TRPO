@@ -1,0 +1,18 @@
+{
+  "Id": "8494848",
+  "Name": "\u0412\u0430\u0441\u0438\u043B\u0438\u0439",
+  "LastName": "\u0412\u0430\u0441\u0438\u043B\u044C\u0435\u0432",
+  "MiddleName": "\u0412\u0430\u0441\u0438\u043B\u044C\u0435\u0432\u0438\u0447",
+  "Birthday": "11/4/2025 12:00:00 AM",
+  "PhoneNumber": "\u002B71234567890",
+  "Age": "",
+  "Adult": "",
+  "AppointmentStories": [
+    {
+      "Date": "2025-11-25",
+      "DoctorId": "00000",
+      "Diagnosis": "\u041E\u0420\u0412\u0418",
+      "Recomendations": "\u041F\u043E\u0441\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C"
+    }
+  ]
+}
